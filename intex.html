@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Funciones Hiperbólicas e Integrales</title>
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+  <!-- PORTADA -->
+
+  <header>
+
+    <div class="overlay">
+
+      <h1>FUNCIONES HIPERBÓLICAS</h1>
+
+      <p>
+        Proyecto educativo interactivo sobre cálculo integral
+        y funciones hiperbólicas.
+      </p>
+
+      <div class="contador">
+
+        Visitas:
+        <span id="visitas"></span>
+
+      </div>
+
+      <button id="modoOscuro">
+
+        Modo Oscuro
+
+      </button>
+
+    </div>
+
+  </header>
+
+  <!-- MENÚ -->
+
+  <nav>
+
+    <a href="#introduccion">Introducción</a>
+
+    <a href="#definiciones">Definiciones</a>
+
+    <a href="#metodos">Métodos</a>
+
+    <a href="#simulador">Simulador</a>
+
+    <a href="#quiz">Cuestionario</a>
+
+    <a href="#integrantes">Integrantes</a>
+
+  </nav>
+
+  <div class="container">
+
+    <!-- INTRODUCCIÓN -->
+
+    <section class="card" id="introduccion">
+
+      <h2>Introducción</h2>
+
+      <p>
+        El cálculo integral es una rama de las matemáticas
+        que estudia la acumulación de cantidades y el área
+        bajo una curva.
+      </p>
+
+      <p>
+        Las integrales son importantes porque permiten
+        resolver problemas relacionados con física,
+        ingeniería, economía y estadística.
+      </p>
+
+      <p>
+        Las aplicaciones reales incluyen cálculo de áreas,
+        velocidades, movimiento de partículas,
+        inteligencia artificial y análisis científico.
+      </p>
+
+      <p>
+        Nuestro objetivo es dar a comprender las funciones
+        hiperbólicas de una manera más fácil mediante
+        explicaciones, simulaciones y ejemplos interactivos.
+      </p>
+
+    </section>
+
+    <!-- DEFINICIONES -->
+
+    <section class="card" id="definiciones">
+
+      <h2>Definiciones importantes</h2>
+
+      <div class="formula">
+
+        <strong>Integral:</strong>
+        Operación matemática que calcula acumulaciones.
+
+      </div>
+
+      <div class="formula">
+
+        <strong>Integral definida:</strong>
+        Área bajo una curva en un intervalo.
+
+      </div>
+
+      <div class="formula">
+
+        <strong>Integral indefinida:</strong>
+        Conjunto de primitivas de una función.
+
+      </div>
+
+      <div class="formula">
+
+        <strong>Intervalo de integración:</strong>
+        Valores entre el límite inferior y superior.
+
+      </div>
+
+      <div class="formula">
+
+        <strong>Área bajo la curva:</strong>
+        Espacio comprendido entre la gráfica y el eje X.
+
+      </div>
+
+      <div class="formula">
+
+        <strong>Función integrable:</strong>
+        Función que puede integrarse.
+
+      </div>
+
+      <div class="formula">
+
+        <strong>Suma de Riemann:</strong>
+        Aproximación del área usando rectángulos.
+
+      </div>
+
+      <h3>Ejemplo resuelto</h3>
+
+      <p>
+        ∫ x² dx = x³/3 + C
+      </p>
+
+      <h3>Interpretación gráfica</h3>
+
+      <p>
+        La integral representa el área acumulada
+        debajo de una función matemática.
+      </p>
+
+    </section>
+
+    <!-- MÉTODOS -->
+
+    <section class="card" id="metodos">
+
+      <h2>Métodos de integración</h2>
+
+      <ul class="lista">
+
+        <li>Integración directa</li>
+
+        <li>Sustitución</li>
+
+        <li>Integración por partes</li>
+
+        <li>Fracciones parciales</li>
+
+        <li>Integrales trigonométricas</li>
+
+        <li>Cambio de variable</li>
+
+      </ul>
+
+      <h3>Ejemplo de sustitución</h3>
+
+      <p>
+        ∫ 2x(x²+1)³ dx
+      </p>
+
+      <p>
+        Se usa:
+        u = x² + 1
+      </p>
+
+    </section>
+
+    <!-- RIEMANN -->
+
+    <section class="card">
+
+      <h2>Sumas de Riemann</h2>
+
+      <p>
+        Método para aproximar áreas mediante rectángulos.
+      </p>
+
+      <ul class="lista">
+
+        <li>Izquierda</li>
+
+        <li>Derecha</li>
+
+        <li>Punto medio</li>
+
+      </ul>
+
+      <p>
+        Mientras más rectángulos se utilicen,
+        más exacta será la aproximación.
+      </p>
+
+    </section>
+
+    <!-- SIMULADOR -->
+
+    <section class="card" id="simulador">
+
+      <h2>Simulador Interactivo</h2>
+
+      <label>Selecciona una función</label>
+
+      <select id="funcion">
+
+        <option value="sinh">
+          f(x)=senh(x)
+        </option>
+
+        <option value="cosh">
+          f(x)=cosh(x)
+        </option>
+
+        <option value="tanh">
+          f(x)=tanh(x)
+        </option>
+
+      </select>
+
+      <label>Límite inferior</label>
+
+      <input type="number" id="a" value="0">
+
+      <label>Límite superior</label>
+
+      <input type="number" id="b" value="5">
+
+      <label>Número de rectángulos</label>
+
+      <input type="number" id="n" value="10">
+
+      <button onclick="calcularRiemann()">
+
+        Calcular Aproximación
+
+      </button>
+
+      <div class="resultado" id="resultado">
+
+        Aquí aparecerán los resultados.
+
+      </div>
+
+      <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+      <canvas id="grafica"></canvas>
+
+    </section>
+
+    <!-- QUIZ -->
+
+    <section class="card" id="quiz">
+
+      <h2>Cuestionario Interactivo</h2>
+
+      <p>
+        ¿Qué representa una integral definida?
+      </p>
+
+      <button onclick="respuestaCorrecta()">
+
+        Área bajo la curva
+
+      </button>
+
+      <button onclick="respuestaIncorrecta()">
+
+        Una multiplicación
+
+      </button>
+
+      <div id="mensajeQuiz"></div>
+
+    </section>
+
+    <!-- INTEGRANTES -->
+
+    <section class="card" id="integrantes">
+
+      <h2>Integrantes</h2>
+
+      <ul class="lista">
+
+        <li>Hernández Luna Abril</li>
+
+        <li>Isacc Huerta Martinez</li>
+
+        <li>Mora Galeazzi Francisco</li>
+
+      </ul>
+
+    </section>
+
+    <!-- REFERENCIAS -->
+
+    <section class="card">
+
+      <h2>Referencias APA 7</h2>
+
+      <p>
+        Stewart, J. (2016). Cálculo de una variable.
+      </p>
+
+      <p>
+        Larson, R. (2018). Cálculo.
+      </p>
+
+      <p>
+        Thomas, G. (2015). Cálculo.
+      </p>
+
+      <p>
+        Apostol, T. (2007). Calculus.
+      </p>
+
+      <p>
+        Leithold, L. (2009). El cálculo.
+      </p>
+
+    </section>
+
+  </div>
+
+  <footer>
+
+    <p>
+
+      Proyecto de Funciones Hiperbólicas
+      | HTML, CSS y JavaScript
+
+    </p>
+
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
+
+      

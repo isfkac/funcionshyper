@@ -1,0 +1,193 @@
+/* ESTILOS GENERALES */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+  background:#f4f7fb;
+  color:#1f2937;
+  line-height:1.7;
+  transition:0.5s;
+}
+
+/* MODO OSCURO */
+
+body.dark{
+  background:#111827;
+  color:white;
+}
+
+body.dark .card{
+  background:#1f2937;
+  color:white;
+}
+
+/* PORTADA */
+
+header{
+  height:100vh;
+  background:linear-gradient(135deg,#0f172a,#1e3a8a);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:white;
+}
+
+.overlay{
+  background:rgba(0,0,0,0.5);
+  padding:50px;
+  border-radius:20px;
+}
+
+header h1{
+  font-size:4rem;
+  margin-bottom:20px;
+}
+
+.contador{
+  margin-top:20px;
+  background:#2563eb;
+  padding:15px;
+  border-radius:12px;
+}
+
+#modoOscuro{
+  margin-top:20px;
+}
+
+/* MENÚ */
+
+nav{
+  background:#111827;
+  padding:15px;
+  text-align:center;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  margin:0 15px;
+  font-weight:bold;
+}
+
+nav a:hover{
+  color:#60a5fa;
+}
+
+/* CONTENIDO */
+
+.container{
+  width:90%;
+  max-width:1200px;
+  margin:auto;
+  padding:40px 0;
+}
+
+.card{
+  background:white;
+  padding:35px;
+  border-radius:18px;
+  margin-bottom:35px;
+  box-shadow:0 5px 18px rgba(0,0,0,0.08);
+  animation:aparecer 1s ease;
+}
+
+/* ANIMACIÓN */
+
+@keyframes aparecer{
+
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+}
+
+h2{
+  color:#2563eb;
+  margin-bottom:20px;
+}
+
+.formula{
+  background:#eff6ff;
+  border-left:6px solid #2563eb;
+  padding:20px;
+  margin:20px 0;
+  border-radius:12px;
+}
+
+.lista{
+  margin-left:25px;
+}
+
+/* FORMULARIOS */
+
+select,
+input{
+  width:100%;
+  padding:14px;
+  margin-top:10px;
+  border-radius:10px;
+  border:1px solid #cbd5e1;
+}
+
+button{
+  width:100%;
+  padding:15px;
+  margin-top:20px;
+  border:none;
+  border-radius:12px;
+  background:#2563eb;
+  color:white;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#1d4ed8;
+}
+
+.resultado{
+  margin-top:25px;
+  background:#eff6ff;
+  padding:20px;
+  border-radius:15px;
+}
+
+canvas{
+  margin-top:30px;
+  background:white;
+  border-radius:15px;
+  padding:15px;
+}
+
+/* FOOTER */
+
+footer{
+  background:#0f172a;
+  color:white;
+  text-align:center;
+  padding:30px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+  header h1{
+    font-size:2.5rem;
+  }
+
+}
